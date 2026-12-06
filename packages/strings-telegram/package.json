@@ -1,0 +1,33 @@
+{
+  "name": "@superstrings/pi-telegram",
+  "version": "0.1.0",
+  "description": "Superstrings' Telegram connector: /connect-bot, the `superstrings bot` process, notifications, and the guard for bot sessions",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "keywords": [
+    "pi-package"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions"
+    ]
+  },
+  "dependencies": {
+    "@superstrings/shared": "*",
+    "@superstrings/pi-lean": "*",
+    "@superstrings/pi-workflows": "*",
+    "qrcode": "1.5.4",
+    "@superstrings/pi-research": "*",
+    "@superstrings/pi-bench": "*"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "exports": {
+    "./sandbox": "./src/sandbox.ts",
+    "./session": "./src/session.ts",
+    "./credentials": "./src/credentials.ts",
+    "./bot": "./src/bot.ts"
+  }
+}
