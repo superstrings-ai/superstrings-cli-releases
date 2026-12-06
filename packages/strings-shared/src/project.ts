@@ -140,8 +140,16 @@ export function newProjectDir(name: string, cwd: string): string {
   return join(projectsRoot(process.env[launchDirEnv] ?? cwd), folderName(name));
 }
 
+/** The projects folder from before the rename, still used where it exists and the new one does not. */
+const legacyProjectsDir = { current: './strings-projects', legacy: './theoria-projects' };
+
 /** The projects folder, `project.parentDir` resolved against a base directory. */
-export const projectsRoot = (base: string) => resolve(base, expandHome(config().project.parentDir));
+export function projectsRoot(base: string): string {
+  const dir = resolve(base, expandHome(config().project.parentDir));
+  if (config().project.parentDir !== legacyProjectsDir.current || existsSync(dir)) return dir;
+  const legacy = resolve(base, legacyProjectsDir.legacy);
+  return existsSync(legacy) ? legacy : dir;
+}
 
 /**
  * Creates a project folder: the project record, a git repository, a `.gitignore` and the type's scaffold folders.

@@ -44,6 +44,9 @@ function withLegacyHome(path: string): string {
   return existsSync(legacy) ? legacy : path;
 }
 
+/** A harness profile's name from before the rename: `theoria` is `superstrings`, `theoria-lsp` is `strings-lsp`, and so on. */
+export const currentProfileName = (name: string) => (name === 'theoria' ? 'superstrings' : name.startsWith('theoria-') ? `strings-${name.slice('theoria-'.length)}` : name);
+
 export const expandHome = (path: string) => withLegacyHome(path === '~' ? homedir() : path.startsWith('~/') ? join(homedir(), path.slice(2)) : path);
 
 /** The shipped file, found by walking up from this module, so it is the same file however the code is loaded. */
@@ -307,6 +310,10 @@ export function loadConfig(options: { override?: unknown } = {}): SuperstringsCo
     if (existsSync(path)) { override = readJson(path); source = path; }
   }
   const problems: string[] = [];
+  // A user file written before the rename may name a profile by its old name.
+  if (isObject(override) && isObject(override.harness) && typeof override.harness.default === 'string') {
+    override = { ...override, harness: { ...override.harness, default: currentProfileName(override.harness.default) } };
+  }
   // Accept existing user files and frozen worker configs without mutating them. Explicit new settings win.
   if (isObject(override) && isObject(override.benchmarks) && 'campaigns' in override.benchmarks) {
     const { campaigns, ...benchmarks } = override.benchmarks;

@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { config, shippedConfigPath } from './config.ts';
+import { config, currentProfileName, shippedConfigPath } from './config.ts';
 
 /**
  * Harness profiles: which of Superstrings' components a session loads (`harness.profiles`). A component that is off is
@@ -52,7 +52,8 @@ export const profiles = (): HarnessProfile[] => (config().harness.profiles as un
 }));
 
 export function findProfile(name: string): HarnessProfile | undefined {
-  return profiles().find(profile => profile.name === name);
+  const current = currentProfileName(name);
+  return profiles().find(profile => profile.name === current);
 }
 
 /** The session's profile. An unknown name in the environment is an error, not a silent default. */
