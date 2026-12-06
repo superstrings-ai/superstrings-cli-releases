@@ -1,18 +1,18 @@
 {
-  "name": "theoria-cli",
+  "name": "superstrings-cli",
   "version": "0.1.0-beta.2",
-  "description": "Lightweight Theoria CLI harness built on the Pi coding agent",
+  "description": "Lightweight Superstrings CLI harness built on the Pi coding agent",
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
   "bin": {
-    "theoria": "./bin/theoria.js"
+    "superstrings": "./bin/superstrings.js"
   },
   "workspaces": [
     "packages/*"
   ],
   "scripts": {
-    "start": "node bin/theoria.js",
+    "start": "node bin/superstrings.js",
     "typecheck": "tsc --noEmit",
     "test": "node --test 'packages/*/test/*.test.ts'",
     "check": "npm run typecheck && npm test",

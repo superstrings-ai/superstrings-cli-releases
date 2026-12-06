@@ -1,0 +1,23 @@
+{
+  "name": "@superstrings/pi-bench",
+  "version": "0.1.0",
+  "description": "Superstrings' benchmarks: smoke, miniF2F, PutnamBench, Putnam2025 and FormalQualBench; sandboxed trials judged by Comparator; /benchmark",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "keywords": ["pi-package"],
+  "exports": { "./api": "./src/index.ts", "./backend": "./src/backend.ts" },
+  "pi": { "extensions": ["./extensions"] },
+  "dependencies": {
+    "@superstrings/pi-agents": "*",
+    "@superstrings/shared": "*",
+    "@superstrings/pi-lean": "*",
+    "@superstrings/pi-workflows": "*",
+    "@superstrings/pi-research": "*",
+    "@superstrings/pi-telegram": "*"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  }
+}

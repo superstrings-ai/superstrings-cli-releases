@@ -1,35 +1,35 @@
-# Theoria CLI
+# Superstrings CLI
 
-A lightweight Theoria harness on top of the [Pi coding agent](https://www.npmjs.com/package/@earendil-works/pi-coding-agent).
-`theoria` runs Pi's own command line with Theoria's packages loaded: Lean and Mathlib selection (`/lean`), and
+A lightweight Superstrings harness on top of the [Pi coding agent](https://www.npmjs.com/package/@earendil-works/pi-coding-agent).
+`superstrings` runs Pi's own command line with Superstrings' packages loaded: Lean and Mathlib selection (`/lean`), and
 prompt-driven workflows whose results Lean decides (`/formalize`, `/prove`, `/compress`).
 
 ## Install
 
 ```bash
 curl -fsSL https://www.theoria.sh/install/cli.sh | bash
-theoria version
-theoria                # interactive; `theoria -p "…"` for one prompt
+superstrings version
+superstrings                # interactive; `superstrings -p "…"` for one prompt
 ```
 
 The installer downloads the latest release from
-[TheoriaLabs/theoria-cli-releases](https://github.com/TheoriaLabs/theoria-cli-releases), verifies its SHA-256
-checksum, installs it into `~/.theoria-cli/app/<version>` (with `~/.theoria-cli/app/current` pointing at it), runs
-`npm ci --omit=dev` there, and links `~/.local/bin/theoria`.
+[superstrings-ai/superstrings-cli-releases](https://github.com/superstrings-ai/superstrings-cli-releases), verifies its SHA-256
+checksum, installs it into `~/.superstrings-cli/app/<version>` (with `~/.superstrings-cli/app/current` pointing at it), runs
+`npm ci --omit=dev` there, and links `~/.local/bin/superstrings`.
 
 - **Requirements:** Node.js 22.19 or later with npm, plus `curl`, `tar` and `shasum` or `sha256sum`. macOS is
   supported. On Linux the installer continues with a warning: the Telegram bot sandbox (`sandbox-exec`) and
-  copy-on-write benchmark environments are macOS-only. Lean is installed later from inside Theoria (`/lean install`)
+  copy-on-write benchmark environments are macOS-only. Lean is installed later from inside Superstrings (`/lean install`)
   and needs [elan](https://github.com/leanprover/elan).
-- **Options:** `THEORIA_VERSION=0.1.0-beta.1` installs that version; `THEORIA_INSTALL_DIR` and `THEORIA_BIN_DIR`
-  change the two locations. For example: `curl -fsSL https://www.theoria.sh/install/cli.sh | THEORIA_VERSION=0.1.0-beta.1 bash`.
+- **Options:** `SUPERSTRINGS_VERSION=0.1.0-beta.1` installs that version; `SUPERSTRINGS_INSTALL_DIR` and `SUPERSTRINGS_BIN_DIR`
+  change the two locations. For example: `curl -fsSL https://www.theoria.sh/install/cli.sh | SUPERSTRINGS_VERSION=0.1.0-beta.1 bash`.
 - **Upgrade:** run the installer again. It keeps the previous version alongside the new one and removes older ones.
-  Your settings, sessions and credentials in `~/.theoria-cli/agent` and `~/.theoria-cli/config.json` are never
+  Your settings, sessions and credentials in `~/.superstrings-cli/agent` and `~/.superstrings-cli/config.json` are never
   touched.
-- **Uninstall:** `rm -rf ~/.theoria-cli/app ~/.local/bin/theoria`. Remove `~/.theoria-cli` too to delete your
+- **Uninstall:** `rm -rf ~/.superstrings-cli/app ~/.local/bin/superstrings`. Remove `~/.superstrings-cli` too to delete your
   settings, sessions, Lean toolchains and benchmark data.
 
-`theoria version` prints the version and commit (from `release.json` in an installed copy, from git in a checkout).
+`superstrings version` prints the version and commit (from `release.json` in an installed copy, from git in a checkout).
 
 ## From source
 
@@ -37,23 +37,23 @@ checksum, installs it into `~/.theoria-cli/app/<version>` (with `~/.theoria-cli/
 npm install
 npm start            # interactive
 npm start -- -p "…"  # one prompt, print mode
-npm link             # optional: put `theoria` on PATH
+npm link             # optional: put `superstrings` on PATH
 npm run check        # typecheck and tests
 ```
 
-Pi's configuration, sessions and credentials live in `~/.theoria-cli/agent`, separate from a personal `~/.pi`.
+Pi's configuration, sessions and credentials live in `~/.superstrings-cli/agent`, separate from a personal `~/.pi`.
 
-Inside Theoria, **`/help`** lists the slash commands this session has, grouped, each with its forms:
+Inside Superstrings, **`/help`** lists the slash commands this session has, grouped, each with its forms:
 `<value>` is required, `[value]` optional, `a|b` one of them. `/help <command>` shows one command in full. The help
 card appears in the conversation but is never sent to the model.
 
 ### Releases
 
-`npm run release -- <version>` builds `dist/theoria-cli-<version>.tar.gz`, `SHA256SUMS` and `VERSION` from the
+`npm run release -- <version>` builds `dist/superstrings-cli-<version>.tar.gz`, `SHA256SUMS` and `VERSION` from the
 committed tree (development files are excluded via `.gitattributes`), adding `release.json`. The version must match
 `package.json`. Pushing a tag `v<version>` runs [`.github/workflows/release.yml`](.github/workflows/release.yml),
 which builds, checks that the archive installs and runs, pushes a source snapshot and tag to
-`TheoriaLabs/theoria-cli-releases`, and publishes the GitHub release there. It uses the TheoriaLabs Release Bot app
+`superstrings-ai/superstrings-cli-releases`, and publishes the GitHub release there. It uses the superstrings-ai Release Bot app
 (`vars.RELEASE_APP_ID`, `secrets.RELEASE_APP_PRIVATE_KEY`). Pre-release versions are published as normal releases so
 that the installer's `releases/latest` finds them.
 
@@ -69,11 +69,11 @@ Use **`feat/*` → pull request → `develop`** for all changes, including agent
 
 ## Configuration
 
-Every setting is in [`theoria.config.json`](theoria.config.json): paths, the default Bedrock model, the welcome
+Every setting is in [`superstrings.config.json`](superstrings.config.json): paths, the default Bedrock model, the welcome
 screen, Lean timeouts and limits, the Mathlib repository, workflow defaults and matching thresholds. Each section's
 `$comment` says what it governs. It is validated at startup, and a test fails if any setting is not read by the code.
 
-To change a value, put just that key in `~/.theoria-cli/config.json` (or the file named by `THEORIA_CONFIG`).
+To change a value, put just that key in `~/.superstrings-cli/config.json` (or the file named by `SUPERSTRINGS_CONFIG`).
 Objects merge into the defaults, lists replace them. An unknown key, a wrong type or an out-of-range value stops the
 CLI with the key named:
 
@@ -81,19 +81,19 @@ CLI with the key named:
 { "workflows": { "defaults": { "maxAttempts": 5 } }, "bedrock": { "defaultModel": "us.anthropic.claude-opus-5" } }
 ```
 
-`PI_CODING_AGENT_DIR`, `THEORIA_LEAN_HOME`, `ELAN_HOME` and `THEORIA_BEDROCK_MODEL` still override their settings.
+`PI_CODING_AGENT_DIR`, `SUPERSTRINGS_LEAN_HOME`, `ELAN_HOME` and `SUPERSTRINGS_BEDROCK_MODEL` still override their settings.
 
 ### Bedrock Ultrafast models
 
-Theoria adds **GPT-6 Astra (US) Ultrafast** and **GPT-6.1 Sol (US) Ultrafast** to Pi's Amazon Bedrock model list.
-Restart Theoria after installing this update, then select either model:
+Superstrings adds **GPT-6 Astra (US) Ultrafast** and **GPT-6.1 Sol (US) Ultrafast** to Pi's Amazon Bedrock model list.
+Restart Superstrings after installing this update, then select either model:
 
 ```text
 /model amazon-bedrock/us.openai.gpt-6-astra-ultrafast
 /model amazon-bedrock/us.openai.gpt-6.1-sol-ultrafast
 ```
 
-Or start directly with `theoria --model amazon-bedrock/us.openai.gpt-6.1-sol-ultrafast`. Both aliases use existing
+Or start directly with `superstrings --model amazon-bedrock/us.openai.gpt-6.1-sol-ultrafast`. Both aliases use existing
 Bedrock authentication and send their real model IDs (`us.openai.gpt-6-astra` or `us.openai.gpt-6.1-sol`) with
 `additionalModelRequestFields.service_tier = "ultrafast"`. The aliases are available across harness profiles and
 trial subprocesses; registration adds no tools or prompt instructions. Pi's normal Bedrock catalog refresh is retained.
@@ -115,11 +115,11 @@ silently retrying at the standard tier. This integration works with the installe
 ## Projects: `/new-project`, `/project`
 
 `/new-project [name]` asks for a name and a type, and for a mathematics or physics project which Lean and Mathlib to
-use (the same choice as `/lean config`, or later). It creates `./theoria-projects/<name>/` (`project.parentDir`,
-relative to where `theoria` was started) with a git repository, a `.gitignore`, the type's scaffold folders and
-`.theoria/project.json`, then moves the session into it. It never writes into a folder that already has files.
+use (the same choice as `/lean config`, or later). It creates `./strings-projects/<name>/` (`project.parentDir`,
+relative to where `superstrings` was started) with a git repository, a `.gitignore`, the type's scaffold folders and
+`.superstrings/project.json`, then moves the session into it. It never writes into a folder that already has files.
 
-The type decides which Theoria commands a project gets (`projectTypes` in the configuration):
+The type decides which Superstrings commands a project gets (`projectTypes` in the configuration):
 
 | Type | Commands |
 |---|---|
@@ -129,63 +129,63 @@ The type decides which Theoria commands a project gets (`projectTypes` in the co
 
 `/project` opens a menu; each entry also works typed directly:
 
-- `/project list` lists the projects in `./theoria-projects` (plus the current folder when it is a project elsewhere,
+- `/project list` lists the projects in `./strings-projects` (plus the current folder when it is a project elsewhere,
   `project.listShowOutside`), each with its type, proofs and last activity, the current one marked `●`. Choosing one
   switches the session into it, resuming its last conversation or starting a new one; the commands follow its type.
 - `/project status` shows what Lean says about the project's `.lean` files: every theorem, well-formed or with a
   statement error, proved, open (`sorry`, or depending on one) or with a proof error; then the Lean target's
-  progress, the open goals and the recent workflow verdicts (`.theoria/verdicts.jsonl`). The Lean result is cached per file
-  (`.theoria/theorems.json`, `workflows.inventory`) with its age; when a file changed, Lean rechecks in the
+  progress, the open goals and the recent workflow verdicts (`.superstrings/verdicts.jsonl`). The Lean result is cached per file
+  (`.superstrings/theorems.json`, `workflows.inventory`) with its age; when a file changed, Lean rechecks in the
   background and says when it is done. `/project status refresh` waits for the recheck. A missing toolchain or
   Mathlib shows as unavailable, not as failures.
 - `/project type [type]` changes the type and reloads so the commands match.
 - `/project new [name]` is `/new-project`.
 - `/project servers` chooses which MCP servers this project type loads (see below).
 
-A folder without a project file uses `project.defaultType` (`mathematics`); `theoria --project-type <type>` overrides
+A folder without a project file uses `project.defaultType` (`mathematics`); `superstrings --project-type <type>` overrides
 the type for one run. A user config may add types (`projectTypes.<name>`, shaped like `other`).
 
 ## MCP servers and Mathlib search: `/mcp`, `/lean search`
 
 MCP is Pi's own: `/mcp` shows the servers, their tools and state, and turns a server off or on (saved to `mcp.json`,
-or with "Disable in this project" to the project's `.pi/mcp.json`). Servers come from `~/.theoria-cli/agent/mcp.json`
-and, in a trusted project, `.pi/mcp.json` (`theoria mcp add|remove|list` edits them). Theoria then applies the
+or with "Disable in this project" to the project's `.pi/mcp.json`). Servers come from `~/.superstrings-cli/agent/mcp.json`
+and, in a trusted project, `.pi/mcp.json` (`superstrings mcp add|remove|list` edits them). Superstrings then applies the
 project type (`projectTypes.<type>.mcpServers` and `otherServers`):
 
-- a server Theoria manages loads only in the types that list it, with the tools named in `directTools` declared to
+- a server Superstrings manages loads only in the types that list it, with the tools named in `directTools` declared to
   the model as tools of their own;
 - servers you added load in every project, unless the type's `otherServers` is `hide`, where only the listed ones do;
 - servers a project defines in its own `.pi/mcp.json` always load there.
 
 `/project servers` changes both for the current type and saves them to your config file. Switching project or type
-starts the session again, so its servers follow. `theoria mcp list` shows every configured server, unfiltered.
+starts the session again, so its servers follow. `superstrings mcp list` shows every configured server, unfiltered.
 
 **Mathlib search** is [lean-lsp-mcp](https://github.com/oOo0oOo/lean-lsp-mcp) as the server `lean-lsp`, listed for
 mathematics and theoretical physics. `/lean search install` installs the pinned version (`leanSearch`, with uv and a
-Python of its own, about 130 MB) into `~/.theoria-cli/agent/lean-lsp-mcp` and adds the server to `mcp.json`;
+Python of its own, about 130 MB) into `~/.superstrings-cli/agent/lean-lsp-mcp` and adds the server to `mcp.json`;
 `/lean search remove` takes both away; `/lean search status`, `/lean status`, `/project status` and the welcome
 screen show whether it is on, off, not installed, or unavailable (and why, such as no Mathlib chosen).
 
 - It searches the session's Mathlib checkout (or the folder's own Lean project) and offers three search tools: Loogle
   (names, constants, type patterns), Lean Finder (natural language), and local search (exact names, offline).
-  The baseline `theoria` profile disables the other server tools (`leanSearch.disabledTools`). The default
-  `theoria-lsp` profile adds proof inspection plus isolated `lean_multi_attempt`, `lean_code_actions`,
+  The baseline `superstrings` profile disables the other server tools (`leanSearch.disabledTools`). The default
+  `strings-lsp` profile adds proof inspection plus isolated `lean_multi_attempt`, `lean_code_actions`,
   `lean_run_code`, and `lean_profile_proof` probes; their MCP names are added to its trial allowlist automatically.
 - Loogle and Lean Finder are remote services: the agent's queries leave this machine, about 3 requests per
   30 s each. `leanSearch.localLoogle` runs Loogle locally instead (an index per Mathlib version, minutes to build,
   about 13 GB of memory).
 - The agent is told that a search result is a lead, to be confirmed with `lean_check`, never evidence.
-- Pi starts it as `theoria mcp-launch lean-lsp`, which removes every key and token variable from its environment
+- Pi starts it as `superstrings mcp-launch lean-lsp`, which removes every key and token variable from its environment
   (`sandbox.secretEnvPattern`). Where it cannot run, it is a server with no tools whose instructions say why.
 
 Loogle and LeanFinder default to **10 results** (`leanSearch.topK`); an explicit `num_results` overrides that
-default. A small Theoria launcher adapter applies the default to both the advertised MCP schema and actual calls,
-without editing the installed lean-lsp-mcp package. Reconnect the server or restart Theoria after updating.
+default. A small Superstrings launcher adapter applies the default to both the advertised MCP schema and actual calls,
+without editing the installed lean-lsp-mcp package. Reconnect the server or restart Superstrings after updating.
 
 Lean MCP requests have a **180-second minimum window** (`leanSearch.requestTimeoutSeconds`). The minimum
-applies at session load to Theoria-managed servers, including older `mcp.json` entries and isolated workers;
+applies at session load to Superstrings-managed servers, including older `mcp.json` entries and isolated workers;
 explicitly longer server timeouts are preserved. For slower projects, set for example
-`{"leanSearch":{"requestTimeoutSeconds":300}}` in your Theoria user config and restart/reload the session.
+`{"leanSearch":{"requestTimeoutSeconds":300}}` in your Superstrings user config and restart/reload the session.
 Individual tools can also have internal limits; increasing this outer window does not change those limits.
 
 Cold batch requests pay for Lean startup, original-file elaboration and scratch-file elaboration. The current
@@ -202,7 +202,7 @@ and `Matrix "commute"` are malformed. Quote name substrings (`"mul_comm"`); keep
 at the MCP server and omitted from default project and benchmark tool lists.
 
 For local tactic screening, `lean_multi_attempt` accepts snippets such as `#count_heartbeats omega` when the
-counting tactic is imported. Its info diagnostic is in raw ticks: divide by 1,000 for Theoria heartbeat units.
+counting tactic is imported. Its info diagnostic is in raw ticks: divide by 1,000 for Superstrings heartbeat units.
 Exclude the wrapper from proof-token measurement. Errors, open goals and `sorry` warnings are not completed
 proofs; full-file preservation, token/HB measurement and host verification still decide acceptance.
 `lean_profile_proof` reports milliseconds and may fail on same-file helper dependencies; use the host's full-file
@@ -213,21 +213,21 @@ For high-value structural replacements, the compression skill and search-tool de
 results before editing and retain discoveries across rounds instead of repeating near-identical queries.
 Parallel dispatch does not remove a backend's rate limits or local Loogle's single-process serialization.
 
-## Harness profiles: `--harness`, `theoria harness`
+## Harness profiles: `--harness`, `superstrings harness`
 
-A profile (`harness.profiles`) lists which of Theoria's components a session loads; a component that is off is not
-loaded at all, so its tools, instructions and commands are absent. `theoria harness` lists the profiles and what
+A profile (`harness.profiles`) lists which of Superstrings' components a session loads; a component that is off is not
+loaded at all, so its tools, instructions and commands are absent. `superstrings harness` lists the profiles and what
 each component adds. Shipped:
 
 | Profile | Components | Use |
 |---|---|---|
-| `theoria` | all: welcome, tui, project, actions, agents, lean, search, mcp, workflows, latex, research, plan, bench, autoresearch, telegram, goals, render | the original comparison baseline |
-| `theoria-hammer` | same as `theoria`, plus `leanExtras: ["hammer"]` | LeanHammer for compatible projects and benchmark trials |
-| `theoria-lsp` (default) | same as `theoria`, plus `leanLspTools` | Tactic goals, expected expression types, hover information, and diagnostics |
+| `superstrings` | all: welcome, tui, project, actions, agents, lean, search, mcp, workflows, latex, research, plan, bench, autoresearch, telegram, goals, render | the original comparison baseline |
+| `strings-hammer` | same as `superstrings`, plus `leanExtras: ["hammer"]` | LeanHammer for compatible projects and benchmark trials |
+| `strings-lsp` (default) | same as `superstrings`, plus `leanLspTools` | Tactic goals, expected expression types, hover information, and diagnostics |
 | `lean` | lean | Pi plus `lean_check` and the Lean instructions |
 | `bare` | none | Pi as it ships: Pi's tools and prompt, no MCP servers |
 
-`theoria --harness bare` for one session (or `THEORIA_HARNESS`); `harness.default` otherwise; a user config may add
+`superstrings --harness bare` for one session (or `SUPERSTRINGS_HARNESS`); `harness.default` otherwise; a user config may add
 profiles. The model, credentials and the bot's sandbox, file guard and secret stripping are the same under every
 profile; they add nothing to the context.
 
@@ -240,8 +240,8 @@ and refuses runs that differ in anything but the harness: benchmark version, spl
 
 ### LSP-enhanced proof work
 
-`theoria-lsp` is the default for new interactive sessions, benchmark runs and `/autoresearch` campaigns.
-Use `theoria --harness theoria` or `harness=theoria` in a benchmark command
+`strings-lsp` is the default for new interactive sessions, benchmark runs and `/autoresearch` campaigns.
+Use `superstrings --harness superstrings` or `harness=superstrings` in a benchmark command
 to select the original comparison baseline. Explicit choices override `harness.default`; each run and campaign
 manifest freezes the selected profile.
 
@@ -265,24 +265,24 @@ improved: `lean_check`, preservation checks, measurements, and Comparator remain
 ## Research runs, claims and artifacts: `/attack`, `/claim`, `/artifact`
 
 A **research run** is one bounded research effort in a project, with a persistent goal (objective, success
-criteria, current focus, notes) kept in `.theoria/runs/<run>/run.json`, not in a conversation. `/attack new <objective>`
+criteria, current focus, notes) kept in `.superstrings/runs/<run>/run.json`, not in a conversation. `/attack new <objective>`
 starts one in a new conversation; `/attack fork [objective]` branches a new run from the current one (the project's
 claims and artifacts carry over, the conversation does not); `/attack resume`, `/attack pause`, `/attack complete`,
 `/attack status`, `/runs` (with forks). While a conversation belongs to a run, its goal and the most relevant claims,
 artifacts and events are added to the agent's instructions each turn. A run records the harness it ran with (model,
-Pi and Theoria versions, project type, packages, system prompt hash) and an append-only event log
+Pi and Superstrings versions, project type, packages, system prompt hash) and an append-only event log
 (`events.jsonl`: verdicts, claims, artifacts, goal changes). `/attack new` can also start pi-goal-x on the goal; pi-goal-x
 marking it complete is recorded as the agent's and auditor's judgement, and only you complete a run.
 
-**Claims** (`/claim`, `/claims`) are project knowledge, every version kept in `.theoria/claims.jsonl`; **artifacts**
+**Claims** (`/claim`, `/claims`) are project knowledge, every version kept in `.superstrings/claims.jsonl`; **artifacts**
 (`/artifact add <path>`, `/artifacts`) are project files with the run that produced them and their content hash. A
 workflow that passes registers its file as an artifact. A claim is *hypothesis*, *supported* or *refuted* by
-judgement (yours or the agent's, shown as such), and **verified only by Theoria**:
+judgement (yours or the agent's, shown as such), and **verified only by Superstrings**:
 
 - **formal**: `/claim link <id> verifies <file.lean>:<theorem>` (or `/claim verify <id>`): Lean's check of that file
   has the theorem proved, without `sorry`, with the standard axioms;
 - **statistical**: `/claim test <id> <data file> <test>`, with `mean <col> > <mu0>`, `welch <a> > <b>`,
-  `paired <a> > <b>` or `binomial <col> > <p0>` (CSV, TSV, JSON or JSONL): Theoria computes the one-sided test from
+  `paired <a> > <b>` or `binomial <col> > <p0>` (CSV, TSV, JSON or JSONL): Superstrings computes the one-sided test from
   the raw values (never from a reported p-value) and the claim is verified when it reaches `research.statistical.sigma`
   (5σ, p ≈ 2.9·10⁻⁷) after a Bonferroni correction over every test tried on that claim, so retrying until one passes
   does not pay. Shown as e.g. `verified (statistical, 6.1σ ≥ 5σ, Welch t)`: evidence under the test's assumptions,
@@ -316,8 +316,8 @@ fetched and records nothing on its own.
 Options may appear anywhere; everything else is passed through as typed, quotes included. The request is sent to the
 agent as an ordinary message, so it uses the session's model and tools; while the agent is busy it is queued after
 the current turn. The prompt is
-[`packages/theoria-research/prompts/next-steps.md`](packages/theoria-research/prompts/next-steps.md); copy it to
-`.theoria/commands/next-steps.md` (this project) or `~/.theoria-cli/agent/commands/next-steps.md` (all projects) to
+[`packages/strings-research/prompts/next-steps.md`](packages/strings-research/prompts/next-steps.md); copy it to
+`.superstrings/commands/next-steps.md` (this project) or `~/.superstrings-cli/agent/commands/next-steps.md` (all projects) to
 change it. It takes `$ARGUMENTS`, `$1`…, `{{count}}`, `{{focus}}`, `{{focus_guidance}}` and `{{#if focus}}…{{/if}}`;
 a prompt that leaves any of these out still receives the request and options, appended at the end.
 
@@ -341,17 +341,17 @@ Two categories, chosen by the project type unless named:
 - **vision**: a strategic research graph for AI/ML, quantitative finance or any project without Lean. Its shape is
   checked (angles, milestones on the active angle, claims that exist), not by Lean.
 
-A run's plan lives in its run folder (`.theoria/runs/<run>/plan.json`); `/plan` shows it, `/plan check` asks Lean.
+A run's plan lives in its run folder (`.superstrings/runs/<run>/plan.json`); `/plan` shows it, `/plan check` asks Lean.
 
-**In benchmarks** (`harness.profiles[].trialPlan`): `required` for the `theoria` profile. A trial that stops with
+**In benchmarks** (`harness.profiles[].trialPlan`): `required` for the `superstrings` profile. A trial that stops with
 sorry left is asked for a valid proof plan (what the check found missing goes back, up to `plan.planRounds` times),
 and with one it is kept on the plan's next nodes until they are proved, every angle is abandoned, or
 `plan.stallRounds` continuations bring no progress. Trials record their plan (valid, angles, nodes, proved) and end
 as `no-plan` or `planned` when they fail. A file that still uses sorry is not sent to Comparator.
 
-## The agent's Theoria commands: the `theoria` tool
+## The agent's Superstrings commands: the `superstrings` tool
 
-Commands that fit a research flow are also the agent's, through one tool, `theoria`: the same definition as the slash
+Commands that fit a research flow are also the agent's, through one tool, `superstrings`: the same definition as the slash
 command, with a structured result (a Lean verdict, a claim's state), never a summary to take on trust. `actions.model`
 in the configuration says per command and per surface (terminal, bot, benchmark trial) whether the agent may run it
 (`allow`), must ask you (`ask`; refused where no one can answer) or may not (`deny`); a command not listed is denied.
@@ -363,13 +363,13 @@ never the agent's.
 `/prove` and the other workflows prompt the agent themselves, so the tool queues them: they start when the agent ends
 its turn and their verdict comes back to it as a message. While one runs the agent cannot start another (depth 1);
 at most `actions.maxDeferredPerSession` per session; the same call `repeatLimit` times in a row asks you first.
-A new command reaches the agent by providing an action (`provideActions` in `@theoria/shared/actions`) and listing
+A new command reaches the agent by providing an action (`provideActions` in `@superstrings/shared/actions`) and listing
 it in `actions.model`.
 
 ## Independent subagents: `subagent`, `/subagent`
 
 Ask the main agent to delegate a task, for example “Spawn a subagent to review the parser while you inspect
-the tests.” The `subagent` tool works in ordinary Theoria sessions, independently of `/autoresearch` and
+the tests.” The `subagent` tool works in ordinary Superstrings sessions, independently of `/autoresearch` and
 `/benchmark`. Its `agents` harness component can be enabled without either workflow.
 
 ```json
@@ -390,7 +390,7 @@ delegation or benchmark-control tools.
 
 Completion posts a result notice back to the parent. `wait` waits up to 60 seconds and returns current state;
 interrupting a wait does not cancel the child. Full results and transcripts remain under
-`.theoria/subagents/subagent-NNN/`. Closing or switching the parent session cancels its active children.
+`.superstrings/subagents/subagent-NNN/`. Closing or switching the parent session cancels its active children.
 
 Human controls are also available:
 
@@ -435,7 +435,7 @@ launches check it against the session's registry, including custom models and al
 current session model. The selected model appears in the confirmation and run records, and is reused for all
 trials, retries and resumes. Each override applies only to that run; it does not switch the session model.
 
-The agent's `theoria` tool accepts the same option in a `benchmark-run` action:
+The agent's `superstrings` tool accepts the same option in a `benchmark-run` action:
 
 ```json
 {"action":"benchmark-run","args":"smoke train 2 model=amazon-bedrock/us.openai.gpt-6.1-sol-ultrafast cost=1"}
@@ -459,7 +459,7 @@ Use one nonempty `prompt-append` argument, with straight quotes around text cont
 Attach reference files with `context-dir=<directory>`:
 
 ```text
-/benchmark run formalqualbench train context-dir=.theoria/project-indexes prompt-append="Use the supplied indexes for navigation; verify replacements in the pinned environment."
+/benchmark run formalqualbench train context-dir=.superstrings/project-indexes prompt-append="Use the supplied indexes for navigation; verify replacements in the pinned environment."
 ```
 
 The directory is read while planning, then snapshotted once under the new run's `inputs/context/` with a
@@ -476,38 +476,38 @@ within 4096 files / 64 MiB. Use `context-dir` with new runs; it does not change 
 The default model budget is **$3 per task trial** (`benchmarks.defaults.maxCostUsd`); `cost=<USD>` overrides it
 for a new run. Six tasks with one repetition have a default maximum budget of **$18**.
 
-Run numbers share a project-wide namespace across `.theoria/runs/` and `.theoria/benchmarks/` (or their configured
+Run numbers share a project-wide namespace across `.superstrings/runs/` and `.superstrings/benchmarks/` (or their configured
 locations). Existing entries reserve their numbers even when created manually or missing metadata. For example,
-a manually created `.theoria/benchmarks/run-005/` makes the next run at least `run-006`. New benchmark runs reserve
+a manually created `.superstrings/benchmarks/run-005/` makes the next run at least `run-006`. New benchmark runs reserve
 fresh directories under the project lock before writing metadata; existing run contents are never reused.
 
 - **Splits.** Every task is in *train*, *val* or *test* (`benchmarks.splits`, 60/20/20 by a seeded hash), frozen in
   the benchmark's manifest at install so tasks never move. A run is on one split; *test* asks first and its trials
   are marked sealed, for reporting only.
   miniF2F keeps its official **val/test** assignments and has no train split; its twelve additional `.variants.`
-  declarations are excluded. Putnam2025 uses Theoria's fixed **A1–A6 train / B1–B6 test** partition, with no val
+  declarations are excluded. Putnam2025 uses Superstrings' fixed **A1–A6 train / B1–B6 test** partition, with no val
   tasks. The same labels are declared in PutnamBench and stored in its shared manifest, so a problem cannot be
   training data in one view and a held-out test in the other. It shares the source installation
   and environment too; the 12 tasks retain their `putnam_2025_a1` … `putnam_2025_b6` IDs.
   PutnamBench-30 similarly shares its parent's source, environment and labels. Its
-  [fixed membership](packages/theoria-bench/src/benchmarks/putnambench30-tasks.ts) was selected from the 660
+  [fixed membership](packages/strings-bench/src/benchmarks/putnambench30-tasks.ts) was selected from the 660
   non-2025 tasks: within the parent's `theoria-splits-v1` train and test groups, rank IDs by
   SHA-256(`putnambench-30-v1:${id}`) and take 15 per group. Membership is committed, not resampled at runtime;
   the competition's A/B problem labels do not determine the split. Existing conflicting parent labels fail
   explicitly instead of being silently changed.
 - **Exact Lean.** A benchmark runs only on a Mathlib checkout at its exact commit and toolchain, never a near match;
   otherwise it is unavailable and says what to install. The checkout is cloned copy-on-write (APFS, no extra disk)
-  into `~/.theoria-cli/agent/benchmarks/envs`, so your checkout is never written. Trials and judging are Lake projects
+  into `~/.superstrings-cli/agent/benchmarks/envs`, so your checkout is never written. Trials and judging are Lake projects
   with the benchmark's own `leanOptions`; `lean_check` in a Lake project now runs `lake lean`, which applies them
   (`lake env lean` does not).
-- **Trials.** Each task is a separate Theoria session in the bot's sandbox, in its own Lake project, with only
-  `benchmarks.trialTools` (files, bash, `lean_check`, Mathlib search), no goals and no Theoria commands, ended by the
+- **Trials.** Each task is a separate Superstrings session in the bot's sandbox, in its own Lake project, with only
+  `benchmarks.trialTools` (files, bash, `lean_check`, Mathlib search), no goals and no Superstrings commands, ended by the
   time, turn and cost limits. A model or setup failure is retried (`retries`); a failed proof is not, though the
   agent gets Comparator's rejection back up to `feedbackRounds` times within the limits.
 - **Judge.** [Comparator](https://github.com/leanprover/comparator): the untouched challenge and the solution are
   built in a fresh folder, and a trial passes only with the same statement (and every definition it uses), the
   standard axioms, and the kernel's acceptance. This catches axioms injected by metaprogramming, which a compile check
-  does not. Comparator sandboxes with landrun, Linux-only; on macOS `packages/theoria-bench/bin/landrun` enforces the
+  does not. Comparator sandboxes with landrun, Linux-only; on macOS `packages/strings-bench/bin/landrun` enforces the
   same command line with sandbox-exec (writes, network and environment confined).
   Comparator 4.27 uses a separately pinned, format-compatible `lean4export` commit, built with Lean 4.27.0 and
   checked on a real proof during installation. miniF2F's four utility modules (including `answer(...)` and
@@ -516,7 +516,7 @@ fresh directories under the project lock before writing metadata; existing run c
 - **Results** per trial and per run: pass/fail as Comparator judged, cost (provider-reported), wall-clock time, tokens
   in (uncached, cache read, cache write) and out, turns; per run also cost per solved task and the runner's
   wall-clock time. A benchmark run is a research run of kind *benchmark*: its trials, solutions, Comparator logs and
-  transcripts are artifacts, in the gitignored `.theoria/benchmarks/` (the benchmarks ask that solutions are not
+  transcripts are artifacts, in the gitignored `.superstrings/benchmarks/` (the benchmarks ask that solutions are not
   published).
 
 Examples for the new suites:
@@ -536,9 +536,9 @@ Examples for the new suites:
 `/benchmark install` prepares sources and Comparator; if the exact Mathlib is missing, select/install that version
 with `/lean install` and repeat the benchmark installation. Putnam2025 has **6 train, 0 val and 6 test** tasks,
 independent of the split seed; specify `train` or `test` when running it. Existing manifests with conflicting 2025
-labels require an explicit update; Theoria does not silently relabel frozen tasks. Benchmark runs are still started
+labels require an explicit update; Superstrings does not silently relabel frozen tasks. Benchmark runs are still started
 only after their cost/limit confirmation. These suites use
-the regular `theoria` profile; the currently installed Hammer add-on supports Mathlib 4.28.0.
+the regular `superstrings` profile; the currently installed Hammer add-on supports Mathlib 4.28.0.
 
 From Telegram: `/benchmark_list`, `/benchmark_run`, `/benchmark_status`, `/benchmark_compare`, `/benchmark_cancel`, with a confirmation
 button and at most `connectors.telegram.maxBenchmarkCostUsd` ($25) per run; one at a time; each trial and the result
@@ -561,7 +561,7 @@ still needs one Lean measurement/inspection pass for the heartbeat denominator a
 Every candidate still receives Lean checks and measurements. Benchmark candidates must pass Comparator;
 standalone `/compress` candidates must pass semantic preservation and axiom checks.
 
-Compressed baseline caches live under `.theoria/compression-baselines/` (`workflows.baselineCacheDir`) and include exact
+Compressed baseline caches live under `.superstrings/compression-baselines/` (`workflows.baselineCacheDir`) and include exact
 source, target, policy, environment and implementation identities. Local projects also fingerprint their Lean
 sources and Lake configuration; benchmark runs use their pinned environment identity. Verified standalone candidates
 seed the cache for later `/compress` calls. The flag is frozen into benchmark/campaign inputs and inherited
@@ -573,7 +573,7 @@ Compression mode evaluates **existing verified proofs**, rather than solving the
 Import a proof corpus from manual `<task>/Solution.lean` folders or successful benchmark trial folders:
 
 ```text
-/benchmark corpus import formalqualbench .theoria/benchmarks/run-005 corpus.json
+/benchmark corpus import formalqualbench .superstrings/benchmarks/run-005 corpus.json
 ```
 
 The generated manifest lists paths only; no source proof is edited. Its task IDs define the experiment corpus.
@@ -605,7 +605,7 @@ Both `/compress` and `/benchmark run ... mode=compress` support the same skill s
 
 | Selection | Additional compression skill |
 |---|---|
-| Omit `skill` | Bundled `packages/theoria-workflows/skills/compress/SKILL.md` |
+| Omit `skill` | Bundled `packages/strings-workflows/skills/compress/SKILL.md` |
 | `skill=<path>` | The specified file, relative to the command's working directory or absolute |
 | `skill=none` | No additional skill body; the core compression prompt, scoring, verification and retries remain active |
 
@@ -630,7 +630,7 @@ Compression status reports improved/no-improvement and mean `compress_score`; co
 only when the remaining experimental settings and baselines match. Interrupted attempts retain their traces.
 
 To revise a skill iteratively, with held-out selection, use `/autoresearch` (below). Candidate skill files are
-local inputs; they are not shipped with Theoria.
+local inputs; they are not shipped with Superstrings.
 
 Revision workers use a stricter macOS read allowlist than ordinary benchmark workers: only their workspace,
 runtime code/dependencies, and required Lean libraries. Sibling trials, corpus manifests, controller state and
@@ -645,7 +645,7 @@ search arXiv, stage a revised skill, compare models or independent repeats, and 
 The existing benchmark workers still perform each proof attempt; they cannot start campaigns themselves.
 
 ```text
-/autoresearch start putnam2025 corpus=.theoria/putnam2025-run-007.corpus.json skill=/path/to/candidate.md budget=100 minutes=180 workers=6
+/autoresearch start putnam2025 corpus=.superstrings/putnam2025-run-007.corpus.json skill=/path/to/candidate.md budget=100 minutes=180 workers=6
 /autoresearch start <benchmark> objective="Compress .lean proofs according to compress_score" skill=/path/to/v10.md,/path/to/v9-mcts.md
 /autoresearch status campaign-001
 /autoresearch pause campaign-001
@@ -674,8 +674,8 @@ Ordinary `/benchmark run` keeps its existing finite defaults.
 During research turns, the base agent uses the dedicated `autoresearch` tool to stage skills, submit batches,
 read evidence, retrieve arXiv abstracts/HTML, and finish. The host reserves spending and shares worker slots
 across the campaign's runs. It returns batch results automatically; the agent does not need to poll.
-The workflow lives in `packages/theoria-autoresearch`, with its default methodology at
-`packages/theoria-autoresearch/prompts/default.md`, frozen at campaign creation. It requires one changed
+The workflow lives in `packages/strings-autoresearch`, with its default methodology at
+`packages/strings-autoresearch/prompts/default.md`, frozen at campaign creation. It requires one changed
 factor per experiment, matched controls, and evidence-driven skill changes.
 
 `read_evidence` supplies compact summaries and selected, clipped trajectory excerpts. For an unexplained
@@ -692,21 +692,21 @@ includes recorded acceptance status with candidate source. Full traces are read 
 into every research turn.
 
 The `autoresearch` harness component loads this supervisor independently of the `bench` component, which
-provides `/benchmark`. Full Theoria profiles enable both. Custom profiles that previously used `bench` for
+provides `/benchmark`. Full Superstrings profiles enable both. Custom profiles that previously used `bench` for
 both commands should add `autoresearch` explicitly. The supervisor calls the public
-`@theoria/pi-bench/backend` execution/measurement API; it does not need the benchmark command extension.
-Campaign APIs are exported from `@theoria/pi-autoresearch/api`.
+`@superstrings/pi-bench/backend` execution/measurement API; it does not need the benchmark command extension.
+Campaign APIs are exported from `@superstrings/pi-autoresearch/api`.
 
-Campaign defaults now live under top-level `autoresearch` in `theoria.config.json`. Existing
+Campaign defaults now live under top-level `autoresearch` in `superstrings.config.json`. Existing
 `benchmarks.campaigns` overrides are still accepted, with explicit `autoresearch` values taking precedence.
 `benchmarks.autoresearch` (the settings of the removed `/benchmark improve`) is ignored if a user file still has it.
 
-Keep Theoria open. Pause stops new dispatches and lets in-flight experiments finish; cancel interrupts them.
+Keep Superstrings open. Pause stops new dispatches and lets in-flight experiments finish; cancel interrupts them.
 Esc or session shutdown interrupts work and saves a resumable checkpoint. Resume reconciles existing runs and
 refuses to duplicate live workers. The campaign keeps the same parent model, corpus, limits and execution code.
 Each parent turn also has a response and spending limit; an empty or failed research turn pauses the campaign.
 
-Records are stored under `.theoria/autoresearch/campaign-NNN/`: immutable manifest/methodology, journal,
+Records are stored under `.superstrings/autoresearch/campaign-NNN/`: immutable manifest/methodology, journal,
 versioned `skills/vNNN.md`, literature, development evidence and final `report.json`. Experiments retain normal
 `run-NNN` records. Generated skills stay outside `packages/` so they do not change running code fingerprints.
 They are not automatically promoted into the bundled skill.
@@ -723,7 +723,7 @@ Managed Lean/Lake commands get a fresh, invocation-local `TMPDIR`, removed after
 success, failure, timeout, or cancellation. In isolated workers it stays inside the existing sandbox's
 scratch directory. Parallel checks never sweep one another's temporary files.
 
-When a benchmark reaches `completed` or `cancelled`, Theoria also reclaims leftover generated Lean/Lake
+When a benchmark reaches `completed` or `cancelled`, Superstrings also reclaims leftover generated Lean/Lake
 metadata from its `.tmp` directories after its workers have stopped. Cleanup only removes regular `tmp.*` files with the Lean/Lake import-metadata header, or empty `tmp.*`
 files. It skips nonterminal runs, live runners/workers, explicitly excluded runs, and symlinks. Proof
 drafts (including `.tmp/*.lean`), logs, snapshots, manifests, inputs, and shared dependencies are preserved.
@@ -731,10 +731,10 @@ It does not remove `.lake/build` caches or change any recorded experiment result
 
 ## Amazon Bedrock
 
-Pi has Bedrock built in as `amazon-bedrock` (`theoria --list-models bedrock`) and reads the standard AWS
+Pi has Bedrock built in as `amazon-bedrock` (`superstrings --list-models bedrock`) and reads the standard AWS
 credential chain (`AWS_PROFILE`, access keys, `AWS_BEARER_TOKEN_BEDROCK`, container or IRSA credentials). With any
-of `bedrock.credentialEnv` set, `theoria` starts on `bedrock.defaultModel`. An explicit `--model`, or a model chosen
-with `/model` (saved in settings), always wins. Pi needs `AWS_REGION`; when it is unset, Theoria takes it from
+of `bedrock.credentialEnv` set, `superstrings` starts on `bedrock.defaultModel`. An explicit `--model`, or a model chosen
+with `/model` (saved in settings), always wins. Pi needs `AWS_REGION`; when it is unset, Superstrings takes it from
 `bedrock.region` or the profile's `region`.
 
 ## Goals: `/goal`, `/sisyphus` (pi-goal-x)
@@ -750,11 +750,11 @@ A goal marked complete is the agent's and the auditor's judgement. Lean's own me
 project `/project status` (and the bot's `/status`) shows the theorems Lean checked and the Lean target's progress
 bar (verified lemmas), next to the goals.
 
-## Telegram: `/connect-bot`, `theoria bot`
+## Telegram: `/connect-bot`, `superstrings bot`
 
 `/connect-bot` sets up a private bot: a QR code opens BotFather to create it, you paste its token (kept in the macOS
-Keychain), and a second QR code pairs your phone, once, within 10 minutes. `theoria bot start|stop|restart|status|log`
-runs it; `theoria bot login on` starts it at login. Only the paired account is answered.
+Keychain), and a second QR code pairs your phone, once, within 10 minutes. `superstrings bot start|stop|restart|status|log`
+runs it; `superstrings bot login on` starts it at login. Only the paired account is answered.
 
 From the phone: `/new_project`, `/projects`, `/use`, `/status [all|refresh]`, `/cancel`, `/help`, the selected
 project's workflows (`/prove`, …) and goals (`/goal`, `/goal_list`, …), and plain text for its agent. Questions come
@@ -764,7 +764,7 @@ summary as `/project status`; `/projects` and `/status all` use the same rows as
 **Sandbox.** Each project the bot opens runs in its own macOS sandbox (`sandbox` in the configuration):
 
 - writes only to that project (and the temporary directory); reads of the home folder are refused except the
-  projects folder, Theoria, the Lean toolchains and Mathlib;
+  projects folder, Superstrings, the Lean toolchains and Mathlib;
 - Pi runs with a directory of its own and an empty credential store, so no key or OAuth token from the terminal's
   `auth.json` is inside; whatever it writes there is reset before the next session;
 - the agent's commands run with every API key and token variable removed (`sandbox.secretEnvPattern`);
@@ -779,16 +779,16 @@ summary as `/project status`; `/projects` and `/status all` use the same rows as
 | Provider | How |
 |---|---|
 | Bedrock | set `bedrock.awsProfile` (SSO, `credential_process`, or login). The bot signs in outside the sandbox and gives sessions only short-lived keys over 127.0.0.1, with a per-run token. |
-| API keys (Anthropic, OpenAI, …) | `theoria bot secret set ANTHROPIC_API_KEY` (asks for the value, stores it in the Keychain); `theoria bot secret list`, `unset`. |
+| API keys (Anthropic, OpenAI, …) | `superstrings bot secret set ANTHROPIC_API_KEY` (asks for the value, stores it in the Keychain); `superstrings bot secret list`, `unset`. |
 | `/login` OAuth (Claude Pro, ChatGPT, Copilot) | not available to bot sessions by design: the tokens are refreshable account credentials. Use an API key or Bedrock. |
 
 ## Lean: `/lean`
 
 `/lean` opens a menu: `config`, `install`, `status`, `remove`, `search`, `extras`. You choose a Mathlib version (its Lean follows) or a
 Lean version alone; paths are never asked for. Installed toolchains and built Mathlib checkouts are found
-automatically (Theoria's own installs, and checkouts up to `lean.discovery.homeScanDepth` folders below home).
+automatically (Superstrings' own installs, and checkouts up to `lean.discovery.homeScanDepth` folders below home).
 
-- The choice is saved per project in `.theoria/lean.json`, with a global default in `~/.theoria-cli/agent/lean.json`.
+- The choice is saved per project in `.superstrings/lean.json`, with a global default in `~/.superstrings-cli/agent/lean.json`.
   A folder that is a Lean project of its own (`lean-toolchain` and a lakefile) keeps its own setup.
 - It reaches the agent's instructions, the agent's shell (`ELAN_TOOLCHAIN` and `LEAN_PATH`, so a plain `lean` works;
   Pi's `bash` tool itself is unchanged), the `lean_check` tool (errors, `sorry`, axioms) and the footer.
@@ -809,19 +809,19 @@ project. The tested configuration is **Lean/Mathlib/Hammer v4.28.0**:
 /lean extras status
 ```
 
-The project selection becomes `{"mathlib":"v4.28.0","extras":["hammer"]}` in `.theoria/lean.json`.
+The project selection becomes `{"mathlib":"v4.28.0","extras":["hammer"]}` in `.superstrings/lean.json`.
 `/lean extras off hammer` disables it for this project; `/lean extras remove hammer` deletes the shared installation
-for the selected Mathlib version. A `theoria-hammer` session requires it through its profile; choose the regular
-`theoria` profile to disable that requirement.
+for the selected Mathlib version. A `strings-hammer` session requires it through its profile; choose the regular
+`superstrings` profile to disable that requirement.
 
-- The shared Lake workspace lives in `~/.theoria-cli/agent/lean-envs/hammer-v4.28.0` (`lean.extrasDir`). An APFS
+- The shared Lake workspace lives in `~/.superstrings-cli/agent/lean-envs/hammer-v4.28.0` (`lean.extrasDir`). An APFS
   copy-on-write clone reuses the existing Mathlib build; Hammer and its additional dependencies take extra disk space.
   Installation preserves Mathlib's commit and shared dependency pins, builds Hammer, warms native imports for
   read-only sandbox use, and checks the bundled Zipperposition executable.
 - Activation reaches the shell, `lean_check`, workflows, Mathlib search, the Lean instructions and the footer.
   Zipperposition is linked into the working directory's gitignored `.lake/build` when needed.
 - Existing **Lake projects own their dependencies**. Add `Hammer` before `mathlib` in their lakefile, pin matching
-  releases, and run `lake update Hammer` and `lake build Hammer`. Theoria detects Hammer in the manifest.
+  releases, and run `lake update Hammer` and `lake build Hammer`. Superstrings detects Hammer in the manifest.
 - Other versions are unavailable until explicitly supported in `lean.extras[].versions`. There is no fallback to a
   different Mathlib. Hammer v4.33.0 uses a different solver stack and is not integrated yet; no v4.33.1 tag exists.
 
@@ -841,31 +841,31 @@ The zero premise counts make this example offline. With premise search enabled, 
 needed tactic imports), then recheck it. This lets Comparator verify the reconstructed proof without network access.
 Options vary by Hammer release; v4.28.0 does not accept the newer `parallelism` or `disableDuper` options.
 
-**Benchmarks:** `theoria-hammer` supplies the same pinned workspace to trials and fresh Comparator evaluations,
+**Benchmarks:** `strings-hammer` supplies the same pinned workspace to trials and fresh Comparator evaluations,
 checking the benchmark's exact Mathlib, Lean and shared dependency revisions before running, including on resume.
 For FormalQualBench, choose tasks in your installed train split:
 
 ```text
-/benchmark run formalqualbench train 2 harness=theoria-hammer
+/benchmark run formalqualbench train 2 harness=strings-hammer
 ```
 
-The core-only `smoke` suite and PutnamBench's v4.33.1 setup are incompatible with this profile. Use `theoria` for
+The core-only `smoke` suite and PutnamBench's v4.33.1 setup are incompatible with this profile. Use `superstrings` for
 those. Hammer finds candidate proofs; Lean and Comparator still decide acceptance.
 
 ## Workflows: `/formalize`, `/prove`, `/compress`
 
 Each accepts a `.lean` file, a theorem name, or free text (`/formalize Legendre conjecture`, `/prove the sum of the
-first n odd numbers is n squared`). The agent works from a Markdown prompt; Theoria then runs its own check, which
+first n odd numbers is n squared`). The agent works from a Markdown prompt; Superstrings then runs its own check, which
 the prompt cannot change, and retries with Lean's messages until a check passes or the attempts run out.
 
-| Command | Theoria accepts it when |
+| Command | Superstrings accepts it when |
 |---|---|
 | `/formalize` | the new theorem elaborates with `sorry` as its only gap. Several readings: you pick one. Well-formed, not true. |
 | `/prove` | Lean verifies it with the statement unchanged, no new axioms or changed definitions, and only `workflows.standardAxioms`. From free text it formalizes first, and you confirm the statement. |
 | `/compress` | all assigned proofs verify under unchanged statements and improve the configured token/heartbeat/compatibility score. The best verified checkpoint is retained. |
 
 A failed or cancelled `/prove` or `/formalize` run restores the original and keeps the attempt under
-`.theoria/attempts/`. Compression restores the best verified result reached so far.
+`.superstrings/attempts/`. Compression restores the best verified result reached so far.
 
 `/compress Solution.lean` targets **the entire file**: one workflow reviews all theorem and lemma proofs, without
 a theorem chooser. Existing theorem/lemma names, statements and definitions are preserved; helper lemmas are
@@ -916,9 +916,9 @@ a reduction: a fully compatible unchanged baseline scores 33.33 with the default
 candidates are unscored (`n/a`). The Pareto frontier uses only positive-weight axes; the configured score ranks
 those tradeoffs. Reports include token counts, tokenizer, version denominator, per-axis contributions and weights.
 Progress cards are separate from the final verification verdict. The report and candidate/checkpoint sources live
-under `.theoria/attempts/<file>-compression-*/`; history records their paths, candidate scores and round summaries.
+under `.superstrings/attempts/<file>-compression-*/`; history records their paths, candidate scores and round summaries.
 
-Configure weights in `theoria.config.json` or the user override (`~/.theoria-cli/config.json`), for example:
+Configure weights in `superstrings.config.json` or the user override (`~/.superstrings-cli/config.json`), for example:
 
 ```json
 {
@@ -943,7 +943,7 @@ Frozen legacy policies retain their two-axis scores.
 `--emphasis` guides the editing strategy without overriding score weights. A worthwhile heartbeat-only improvement
 can pass even when LOC is unchanged; tradeoffs may pass when they improve the score and satisfy the regression guard.
 
-Heartbeats come from Lean's **serial command-elaboration profiler**, not wall-clock estimates. Theoria converts
+Heartbeats come from Lean's **serial command-elaboration profiler**, not wall-clock estimates. Superstrings converts
 1000 internal ticks to one user-facing heartbeat and accounts for outermost command ranges, avoiding duplicate
 counts from macro expansion (such as `lemma` → `theorem`). Imports/startup and the verification inspector are
 excluded. A command covering multiple declarations is marked shared in per-declaration metrics. File-level totals
@@ -969,30 +969,30 @@ resolved full name. Compression preserves that name and runs against the selecte
 
 ### Compression skill and intent routing
 
-The active skill is `packages/theoria-workflows/skills/compress/SKILL.md`; it is the only compression skill
+The active skill is `packages/strings-workflows/skills/compress/SKILL.md`; it is the only compression skill
 shipped. Experimental candidates are not part of the repository or releases. Keep them anywhere (a git-ignored
-`packages/theoria-workflows/skills/compress/_staged/` folder works locally) and select them explicitly using
+`packages/strings-workflows/skills/compress/_staged/` folder works locally) and select them explicitly using
 `skill=<file>` or `candidate=<file>` in benchmark commands. They are not automatically loaded alongside the active skill.
 
-The bundled [`compress` skill](packages/theoria-workflows/skills/compress/SKILL.md) guides proof shortening:
+The bundled [`compress` skill](packages/strings-workflows/skills/compress/SKILL.md) guides proof shortening:
 theorem reuse → structural refactoring → normalization → narrow deterministic tactics → reconstructed search
 (including LeanHammer when available) → minimization. Readability, stable APIs and elaboration cost guide candidate
 selection; each accepted change must verify with Lean.
 
 When a user asks to **shorten a Lean proof, reduce its size, or lower its heartbeat cost**, the agent's command-tool
-guidelines direct it to invoke the `compress` workflow through the `theoria` tool. For a whole-file request the call
+guidelines direct it to invoke the `compress` workflow through the `superstrings` tool. For a whole-file request the call
 is `{"action":"compress","args":"Solution.lean 5"}` for up to five rounds; omitting the count uses one round.
 For a specific declaration, use `"Solution.lean Namespace.myLemma 5"` as `args`.
 Inside an active compression workflow it applies the skill directly, without recursively starting another workflow.
 
 Pi discovers the skill as `/skill:compress` in sessions where `/compress` is enabled. The checked workflow injects
-the skill body into every attempt, including retries and project/user-overridden command prompts. Theoria still
+the skill body into every attempt, including retries and project/user-overridden command prompts. Superstrings still
 requires the original to verify, preserves statements and definitions, and keeps measured improvements in the
 configured objective. The agent reports before/after metrics, rounds, compatibility and concise transformations.
 
-**Customizing.** Prompts are looked up in `.theoria/commands/<name>.md`, then `~/.theoria-cli/agent/commands/<name>.md`,
-then the default in `packages/theoria-workflows/commands/`. To customize one, copy the default into
-`.theoria/commands/` and edit it. The body takes `$ARGUMENTS`, `$1`, `{{request}}`,
+**Customizing.** Prompts are looked up in `.superstrings/commands/<name>.md`, then `~/.superstrings-cli/agent/commands/<name>.md`,
+then the default in `packages/strings-workflows/commands/`. To customize one, copy the default into
+`.superstrings/commands/` and edit it. The body takes `$ARGUMENTS`, `$1`, `{{request}}`,
 `{{file}}`, `{{theorem}}`, `{{statement}}`, `{{lean}}`, `{{diagnostics}}`, `{{attempt}}`, and `{{#if x}}…{{/if}}`;
 compression also provides `{{whole_file}}`, `{{target_count}}`, `{{theorems}}`, `{{theorems_json}}`,
 `{{baseline_lines}}`, `{{baseline_heartbeats}}`, `{{round}}`, `{{rounds}}`, `{{current_lines}}`,
@@ -1024,7 +1024,7 @@ One paper per project, with four commands:
 
 `/latex` opens the same four choices. `Esc` stops an active terminal operation; the status menu also offers a stop
 action. The `latex` harness component and `projectTypes.<type>.latex` control availability independently of Lean.
-Paper writing is also available to the model through the `theoria` tool's `latex-create`/`latex-update` deferred
+Paper writing is also available to the model through the `superstrings` tool's `latex-create`/`latex-update` deferred
 actions; `latex-pdf` and `latex-status` return compiler results inline. The existing action policies apply.
 
 ### Files and evidence
@@ -1039,8 +1039,8 @@ paper/
   figures/
   tables/
   outline.md
-.theoria/latex.json
-.theoria/latex/
+.superstrings/latex.json
+.superstrings/latex/
   state.json
   builds/<build-id>/
   attempts/<attempt-id>/
@@ -1051,16 +1051,16 @@ an outline with links to project evidence, writes sections and checks the result
 and makes targeted changes; its `before/` snapshot preserves the previous sources. Failed or cancelled attempts
 leave the editable draft in place and retain the last successful PDF. Resume writing with `paper update`.
 
-Automatic paper writing requires a named Theoria project. Select it with `/project list` first; `/latex status`
-shows its name and absolute root. Starting `theoria` in the CLI repository does not select a nested research project.
-For Birkhoff, both the paper and its `.theoria/latex/` records belong under
-`theoria-projects/birkhoff-conjecture/`.
+Automatic paper writing requires a named Superstrings project. Select it with `/project list` first; `/latex status`
+shows its name and absolute root. Starting `superstrings` in the CLI repository does not select a nested research project.
+For Birkhoff, both the paper and its `.superstrings/latex/` records belong under
+`strings-projects/birkhoff-conjecture/`.
 
-Each project's `.theoria/` is local to that project: research runs, claims, artifacts, benchmark runs and paper
+Each project's `.superstrings/` is local to that project: research runs, claims, artifacts, benchmark runs and paper
 builds are resolved from its root. Evidence collection stops at nested project boundaries, and run bindings carry
 the owning project path as well as the local run number. There is no automatic cross-project context merge.
 Terminal file tools can explicitly read other folders when requested; shared tool installations and user-level
-configuration live in `~/.theoria-cli/agent/` and `~/.theoria-cli/config.json`.
+configuration live in `~/.superstrings-cli/agent/` and `~/.superstrings-cli/config.json`.
 
 The workflow gathers bounded excerpts from project files plus research claims and artifacts, labels stale claim
 verification, and records an evidence snapshot with hashes. It is instructed to distinguish proofs, empirical
@@ -1068,19 +1068,19 @@ evidence and conjectures and to leave missing results/references explicit. Compi
 not the truth of its prose. Successful outputs are registered as paper artifacts, linked to the current research
 run when there is one.
 
-Prompts: `.theoria/commands/latex-create.md` / `latex-update.md`, then the same names in the agent's `commands/`,
-then `packages/theoria-latex/commands/`. These are writing instructions; compiler checks and limits remain in code.
+Prompts: `.superstrings/commands/latex-create.md` / `latex-update.md`, then the same names in the agent's `commands/`,
+then `packages/strings-latex/commands/`. These are writing instructions; compiler checks and limits remain in code.
 
 ### TeX setup and builds
 
-Theoria discovers TeX Live/BasicTeX engines on PATH and in `latex.binDirs`. On this machine it uses **BasicTeX 2026**.
+Superstrings discovers TeX Live/BasicTeX engines on PATH and in `latex.binDirs`. On this machine it uses **BasicTeX 2026**.
 If `latexmk` is missing, contextual setup installs a pinned upstream-source copy in the agent's `latex/latexmk/`
 directory. Missing relocatable TeX packages are installed with `tlmgr --usermode` into `latex/texmf/`; TeX caches
 live in `latex/cache/`. The package repository must match the installed TeX Live year. Engines and non-relocatable
 binary packages such as Biber need installation in the selected TeX distribution; setup reports that explicitly.
 
 The default engine is pdfLaTeX; the status menu can select XeLaTeX/LuaLaTeX and adopt an existing project-relative
-entry point. Settings are saved in `.theoria/latex.json`. Every compilation has a fresh output directory, with
+entry point. Settings are saved in `.superstrings/latex.json`. Every compilation has a fresh output directory, with
 multi-pass compilation and bibliography processing handled by `latexmk`. Build records retain compiler versions,
 logs and input hashes; changes to source, bibliography, figures or recorded dependencies mark a PDF stale. A failed
 build never opens an older PDF as though it were new. Shell escape and project `latexmkrc` execution are disabled.
@@ -1095,17 +1095,17 @@ use the selected project; dependency installation is done in a terminal.
 
 | Package | |
 |---|---|
-| `theoria-shared` | library: validated configuration, paths, process running, project types, cards (not a Pi package) |
-| `theoria-mcp` | library: Pi's MCP extension with the project-type filter, `theoria mcp-launch`, `/project servers` saving (not a Pi package) |
-| `theoria-core` | `/new-project`, `/project`, the actions hub (the `theoria` tool) |
-| `theoria-tui` | the animated header, footer with Lean and Mathlib, framed editor, telemetry, thinking peek, `/tui` |
-| `theoria-lean` | `/lean`, `lean_check`, for types with `lean`; its API for other packages is `@theoria/pi-lean/api` |
-| `theoria-workflows` | `/formalize`, `/prove`, `/compress`, as the project's type enables them |
-| `theoria-latex` | `/latex`: one project paper, TeX dependency setup, PDF compilation, evidence-based creation and updates |
-| `theoria-research` | research runs, claims (formal and statistical verification), artifacts, plans: `/attack`, `/runs`, `/claim(s)`, `/artifact(s)`, `/plan` |
-| `theoria-bench` | benchmarks: splits, exact Lean environments, sandboxed trials, Comparator, `/benchmark` |
-| `theoria-autoresearch` | `/autoresearch` supervisor: campaign scheduling, journals, evidence, literature and methodology |
-| `theoria-telegram` | `/connect-bot`, `theoria bot`, notifications, the sandbox and credential broker for bot sessions |
+| `strings-shared` | library: validated configuration, paths, process running, project types, cards (not a Pi package) |
+| `strings-mcp` | library: Pi's MCP extension with the project-type filter, `superstrings mcp-launch`, `/project servers` saving (not a Pi package) |
+| `strings-core` | `/new-project`, `/project`, the actions hub (the `superstrings` tool) |
+| `strings-tui` | the animated header, footer with Lean and Mathlib, framed editor, telemetry, thinking peek, `/tui` |
+| `strings-lean` | `/lean`, `lean_check`, for types with `lean`; its API for other packages is `@superstrings/pi-lean/api` |
+| `strings-workflows` | `/formalize`, `/prove`, `/compress`, as the project's type enables them |
+| `strings-latex` | `/latex`: one project paper, TeX dependency setup, PDF compilation, evidence-based creation and updates |
+| `strings-research` | research runs, claims (formal and statistical verification), artifacts, plans: `/attack`, `/runs`, `/claim(s)`, `/artifact(s)`, `/plan` |
+| `strings-bench` | benchmarks: splits, exact Lean environments, sandboxed trials, Comparator, `/benchmark` |
+| `strings-autoresearch` | `/autoresearch` supervisor: campaign scheduling, journals, evidence, literature and methodology |
+| `strings-telegram` | `/connect-bot`, `superstrings bot`, notifications, the sandbox and credential broker for bot sessions |
 | [`pi-goal-x`](https://pi.dev/packages/pi-goal-x) 0.32.3 | npm, in `launcher.piPackages`: goals |
 | [`pi-better-render`](https://pi.dev/packages/pi-better-render) 0.2.0 | npm, listed in `launcher.piPackages`: rich Markdown and LaTeX rendering |
 
@@ -1115,10 +1115,10 @@ To add an npm Pi package: `npm install --save-exact <pkg>`, then add it to `laun
 
 ## Terminal interface: `/tui`
 
-`theoria-tui` (adapted from pi-open-tui and pi-cc-header, both MIT; see its `NOTICE.md`):
+`strings-tui` (adapted from pi-open-tui and pi-cc-header, both MIT; see its `NOTICE.md`):
 
-- **Header** (the `welcome` component): at startup the Θ logo is sheared apart and re-assembles, as on the
-  [Theoria website](https://www.theoria.sh): it holds for `tui.logo.holdMs` (400 ms), then each row is shifted
+- **Header** (the `welcome` component): at startup the S logo is sheared apart and re-assembles, as on the
+  [Superstrings website](https://www.theoria.sh): it holds for `tui.logo.holdMs` (400 ms), then each row is shifted
   cyclically across the logo column by `shear × row offset` while the shear runs through one full period over
   `shearMs` (2.4 s, eased), brightening as it moves, and lands exactly on the original. `tui.logo.intro: "sweep"` keeps
   the earlier gradient draw-in (`sweepFrames`); `animate: false` shows it still. Then a slow brightness pulse
@@ -1126,13 +1126,13 @@ To add an npm Pi package: `npm install --save-exact <pkg>`, then add it to `laun
   level, the Lean environment and Mathlib search, and the main commands (`/lean`, `/project`, `/prove`,
   `/autoresearch`, `/latex`, `/help`; `tui.logo.tips` sets how many, and a profile without a command shows the next
   one). The pulse stops when the conversation starts; nothing animates outside the terminal interface.
-- **Startup listing:** Pi's list of loaded extensions, skills and context files (by file name) is hidden. Theoria
-  sets Pi's `quietStartup: "header"` once in `~/.theoria-cli/agent/settings.json` when you have not chosen a value;
-  warnings and conflicts still show, `theoria --verbose` shows the listing, and `/settings` changes it.
+- **Startup listing:** Pi's list of loaded extensions, skills and context files (by file name) is hidden. Superstrings
+  sets Pi's `quietStartup: "header"` once in `~/.superstrings-cli/agent/settings.json` when you have not chosen a value;
+  warnings and conflicts still show, `superstrings --verbose` shows the listing, and `/settings` changes it.
 - **Footer** (the `tui` component): current project name, cwd, git state, runtime, context, tokens and cost; model and thinking level, with
   Lean and Mathlib, the research run and benchmark progress pinned beside them (`tui.pinnedStatuses`); other
   extensions' statuses below.
-- The project name comes from `.theoria/project.json`, falling back to the project-root folder name, and follows
+- The project name comes from `.superstrings/project.json`, falling back to the project-root folder name, and follows
   project switches in both normal and inline footers. Toggle it in `/tui` → Footer → Project name
   (`tui.footerSegments.projectName`).
 - A framed editor, per-turn telemetry (tokens per second, time to first token, stalls, cost rate), and a thinking
@@ -1145,11 +1145,11 @@ and `lean` harness profiles load neither, so they look like plain Pi.
 
 `pi-better-render` restyles headings, tables, code and callouts while an answer streams, and typesets LaTeX. It is
 display-only. Formulas are images in Ghostty and Kitty; elsewhere (Apple Terminal, iTerm2, WezTerm, tmux) Unicode.
-`/better-render status | on | off | math:off`. Its downloads go to `~/.theoria-cli/agent/better-render/`; set
+`/better-render status | on | off | math:off`. Its downloads go to `~/.superstrings-cli/agent/better-render/`; set
 `PI_BETTER_RENDER_MERMAID_INSTALL=0` to skip the 11 MB Mermaid renderer.
 
 ## License
 
-Copyright 2026 DeepHedge Labs LLC. Theoria CLI is licensed under the [Apache License, Version 2.0](LICENSE); see
+Copyright 2026 DeepHedge Labs LLC. Superstrings CLI is licensed under the [Apache License, Version 2.0](LICENSE); see
 [NOTICE](NOTICE). Files adapted from third-party projects keep their original MIT licenses, listed in NOTICE and
-[`packages/theoria-tui/NOTICE.md`](packages/theoria-tui/NOTICE.md).
+[`packages/strings-tui/NOTICE.md`](packages/strings-tui/NOTICE.md).

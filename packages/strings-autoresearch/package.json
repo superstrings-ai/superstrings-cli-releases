@@ -1,0 +1,21 @@
+{
+  "name": "@superstrings/pi-autoresearch",
+  "version": "0.1.0",
+  "description": "Superstrings' bounded autoresearch supervisor: campaigns, evidence, literature and /autoresearch",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "keywords": ["pi-package"],
+  "exports": { "./api": "./src/index.ts" },
+  "pi": { "extensions": ["./extensions"] },
+  "dependencies": {
+    "@superstrings/shared": "*",
+    "@superstrings/pi-bench": "*",
+    "@superstrings/pi-workflows": "*",
+    "@superstrings/pi-research": "*",
+    "@superstrings/pi-telegram": "*"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  }
+}
